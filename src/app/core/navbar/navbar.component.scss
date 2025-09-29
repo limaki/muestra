@@ -1,0 +1,126 @@
+/* ===== Tokens (SCSS + CSS vars) ===== */
+$brand-50:  #f3f7ff;
+$brand-100: #e6efff;
+$brand-200: #c9ddff;
+$brand-300: #9ec1ff;
+$brand-400: #6aa0ff;
+$brand-500: #3d82ff; // primario
+$brand-600: #2f67db;
+$ink-900:   #0b1220;
+
+:host {
+  --brand-50:  #{$brand-50};
+  --brand-100: #{$brand-100};
+  --brand-500: #{$brand-500};
+  --ink-900:   #{$ink-900};
+  --shadow-soft: 0 12px 32px rgba(17, 24, 39, .08);
+  --nav-h: 4rem;
+}
+
+/* ===== Mixins ===== */
+@mixin ease {
+  transition: all .25s cubic-bezier(.22,.61,.36,1);
+}
+@mixin focus-ring {
+  @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  box-shadow: 0 0 0 3px rgba(61, 130, 255, .15); /* fallback */
+}
+
+/* ===== Utilidades locales ===== */
+.container-xl { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+.btn {
+  @apply inline-flex items-center justify-center font-semibold rounded-xl px-5 py-3;
+  @include ease;
+  &--primary {
+    @apply text-white bg-[#3d82ff] hover:bg-[#2f67db] shadow;
+    box-shadow: var(--shadow-soft);
+  }
+}
+
+/* ===== Navbar ===== */
+.nav {
+  @apply sticky top-0 z-50 w-full border-b border-transparent bg-white/70 backdrop-blur;
+  height: var(--nav-h);
+  @include ease;
+
+  &--scrolled {
+    @apply bg-white border-zinc-100 shadow;
+  }
+
+  &__wrap {
+    @apply h-full flex items-center justify-between gap-4;
+  }
+
+  /* Brand */
+  &__brand {
+    @apply flex items-center gap-3 select-none;
+    text-decoration: none;
+    @include ease;
+
+    &:hover .nav__title { color: #2f67db; }
+  }
+  &__logo {
+    @apply h-10 w-10 rounded-2xl object-contain;
+    background: linear-gradient(135deg, var(--brand-500), #6aa0ff);
+    padding: .35rem; /* queda bien si usás SVG blanco */
+  }
+  &__brand-text { line-height: 1.05; }
+  &__title   { @apply font-extrabold text-xl text-zinc-900; letter-spacing: -.02em; }
+  &__subtitle{ @apply text-[11px] text-zinc-500; margin-top: -2px; }
+
+  /* Menu desktop */
+  &__menu {
+    @apply hidden md:flex items-center gap-8 text-[0.95rem];
+  }
+  &__link {
+    @apply text-zinc-700 relative;
+    @include ease;
+
+    &::after {
+      content: '';
+      @apply absolute -bottom-2 left-1/2;
+      @apply h-0.5 w-0 bg-[#3d82ff] rounded-full;
+      transform: translateX(-50%);
+      @include ease;
+    }
+    &:hover { color: #2f67db; }
+    &:hover::after { @apply w-6; }
+  }
+
+  /* CTA desktop */
+  &__cta { @apply hidden md:block; }
+
+  /* Toggle mobile */
+  &__toggle {
+    @apply md:hidden inline-flex items-center justify-center h-10 w-10 rounded-xl border border-zinc-200 text-zinc-700;
+    @include ease;
+    @include focus-ring;
+
+    &:hover { @apply bg-zinc-50; }
+    svg { @apply stroke-2; }
+  }
+}
+
+/* ===== Drawer mobile ===== */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.drawer {
+  @apply md:hidden hidden bg-white border-t border-zinc-100;
+  &--open { @apply block; animation: slideDown .18s ease-out; }
+
+  &__inner { @apply py-3 flex flex-col gap-1; }
+
+  &__link {
+    @apply text-zinc-700 rounded-lg px-3 py-2 text-left;
+    @include ease;
+    &:hover { @apply bg-[var(--brand-50)] text-[#2f67db]; }
+  }
+}
+
+/* ===== Accesibilidad (prefers-reduced-motion) ===== */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

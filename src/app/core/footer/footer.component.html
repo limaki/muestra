@@ -1,0 +1,88 @@
+<footer class="footer" role="contentinfo" aria-label="Información del sitio">
+    <div class="container-xl footer__grid">
+      <!-- Brand -->
+      <div class="footer__brand">
+        <a class="footer__logo" [routerLink]="['/']" aria-label="Ir al inicio">
+          <ng-container *ngIf="logoSrc; else letterFallback">
+            <img [src]="logoSrc" [alt]="logoAlt" class="footer__logo-img" />
+          </ng-container>
+          <ng-template #letterFallback>
+            <span class="footer__logo-mark">D</span>
+          </ng-template>
+          <span class="footer__logo-text">{{ logoText }}</span>
+        </a>
+        <p class="footer__tagline">{{ tagline }}</p>
+      </div>
+  
+      <!-- Navegación -->
+      <nav class="footer__nav" aria-label="Navegación secundaria">
+        <h3 class="footer__title">Secciones</h3>
+        <ul role="list" class="footer__links">
+          <li><a class="footer__link" [routerLink]="['/']">Inicio</a></li>
+          <li><a class="footer__link" [routerLink]="['/servicios']">Servicios</a></li>
+          <li><a class="footer__link" [routerLink]="['/quienes-somos']">Quiénes somos</a></li>
+          <li><a class="footer__link" [routerLink]="['/contacto']">Contacto</a></li>
+        </ul>
+      </nav>
+  
+      <!-- Contacto rápido -->
+      <div class="footer__contact">
+        <h3 class="footer__title">Contacto</h3>
+        <ul class="contact__list" role="list">
+          <!-- <li>
+            <a class="contact__item" [href]="whatsappHref" target="_blank" rel="noopener">
+              <span class="contact__icon contact__icon--wa" aria-hidden="true">WA</span>
+              <span>WhatsApp</span>
+            </a>
+          </li>
+          <li>
+            <a class="contact__item" [href]="instagramHref" target="_blank" rel="noopener">
+              <span class="contact__icon contact__icon--ig" aria-hidden="true">IG</span>
+              <span>{{ instagramUser }}</span>
+            </a>
+          </li> 
+          <li>
+            <a class="contact__item" [href]="mailHref">
+              <span class="contact__icon" aria-hidden="true">✉️</span>
+              <span>{{ email }}</span>
+            </a>
+          </li>-->
+          <li>
+            <a class="contact__item" [href]="telHref">
+              <span class="contact__icon" aria-hidden="true">📞</span>
+              <span>{{ phone }}</span>
+            </a>
+          </li>
+          <li class="contact__muted">
+            <span class="contact__icon" aria-hidden="true">📍</span>
+            <span>{{ location }}</span>
+          </li>
+        </ul>
+  
+        <div class="footer__actions">
+          <a class="pill pill--wa" [href]="whatsappHref" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+            WhatsApp
+          </a>
+          <a class="pill pill--ig" [href]="instagramHref" target="_blank" rel="noopener" aria-label="Ir a Instagram">
+            Instagram
+          </a>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Línea legal / Bottom bar -->
+    <div class="footer__bar">
+      <div class="container-xl footer__bar-inner">
+        <small>© {{ year }} {{ companyName }} — Todos los derechos reservados</small>
+  
+        <nav *ngIf="showLegal" class="legal" aria-label="Legal">
+          <a *ngIf="termsRoute" class="legal__link" [routerLink]="[termsRoute]">Términos</a>
+          <a *ngIf="privacyRoute" class="legal__link" [routerLink]="[privacyRoute]">Privacidad</a>
+          <a class="legal__link" [routerLink]="['/']">Mapa del sitio</a>
+        </nav>
+  
+        <button class="to-top" (click)="backToTop()" aria-label="Volver arriba">↑</button>
+      </div>
+    </div>
+  </footer>
+  

@@ -1,0 +1,33 @@
+<div class="wa-fab" aria-live="polite">
+    <!-- Globito con mensaje rotativo -->
+    <a
+      *ngIf="showBubble"
+      class="wa-fab__bubble"
+      [href]="waLink"
+      target="_blank"
+      rel="noopener"
+      aria-label="Escribirnos por WhatsApp"
+    >
+      <span class="wa-fab__bubble-text">{{ currentMessage }}</span>
+      <button type="button" class="wa-fab__close" (click)="closeBubble()" aria-label="Cerrar aviso">×</button>
+      <span class="wa-fab__tail" aria-hidden="true"></span>
+    </a>
+  
+    <!-- Botón principal -->
+    <a
+      class="wa-fab__btn"
+      [href]="waLink"
+      target="_blank"
+      rel="noopener"
+      aria-label="Abrir chat de WhatsApp"
+    >
+      <!-- Ícono WhatsApp -->
+      <svg viewBox="0 0 24 24" class="wa-fab__icon" aria-hidden="true">
+        <path fill="currentColor"
+          d="M20.52 3.48A11.74 11.74 0 0 0 12.01 0C5.38 0 .03 5.35.03 11.98c0 2.11.55 4.18 1.6 6.01L0 24l6.2-1.6a11.96 11.96 0 0 0 5.8 1.48h.01c6.63 0 12-5.37 12-12 0-3.2-1.25-6.2-3.49-8.4zM12 21.58h-.01a9.95 9.95 0 0 1-5.07-1.39l-.36-.21-3.68.95.98-3.59-.23-.37a10 10 0 1 1 18.64-5.38A9.93 9.93 0 0 1 12 21.58z"/>
+        <path fill="currentColor"
+          d="M17 14.2c-.28-.14-1.66-.82-1.91-.92-.26-.1-.44-.14-.62.14-.18.28-.71.92-.87 1.1-.16.18-.32.2-.6.07-.28-.14-1.17-.43-2.23-1.38-.82-.73-1.37-1.64-1.53-1.92-.16-.28-.02-.43.12-.57.12-.12.28-.32.42-.48.14-.16.18-.28.28-.46.1-.18.05-.34-.02-.48-.07-.14-.62-1.49-.85-2.05-.22-.53-.45-.46-.62-.47h-.53c-.18 0-.48.07-.73.34-.25.28-.96.94-.96 2.29s.98 2.66 1.12 2.84c.14.18 1.93 2.95 4.67 4.02.65.28 1.16.45 1.56.58.66.21 1.27.18 1.75.11.53-.08 1.66-.68 1.9-1.33.24-.65.24-1.21.16-1.33-.08-.12-.26-.2-.54-.34z"/>
+      </svg>
+    </a>
+  </div>
+  

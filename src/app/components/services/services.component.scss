@@ -1,0 +1,90 @@
+/* ===== Paleta coherente con el Home ===== */
+$brand-50:  #f3f7ff;
+$brand-100: #e6efff;
+$brand-200: #c9ddff;
+$brand-300: #9ec1ff;
+$brand-400: #6aa0ff;
+$brand-500: #3d82ff;
+$brand-600: #2f67db;
+
+:host {
+  --brand-50:  #{$brand-50};
+  --brand-100: #{$brand-100};
+  --brand-200: #{$brand-200};
+  --brand-500: #{$brand-500};
+  --brand-600: #{$brand-600};
+  --shadow-soft: 0 16px 48px rgba(17,24,39,.08);
+}
+
+@mixin ease { transition: all .28s cubic-bezier(.22,.61,.36,1); }
+.container-xl { @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8; }
+.btn {
+  @apply inline-flex items-center justify-center font-semibold rounded-xl px-5 py-3;
+  @include ease;
+
+  &--primary { @apply text-white bg-[var(--brand-600)] hover:bg-[#274fb0] shadow; box-shadow: var(--shadow-soft); }
+  &--ghost   { @apply text-[var(--brand-600)] border border-[var(--brand-200)] hover:bg-[var(--brand-50)]; }
+}
+
+/* ===== Animaciones (mismo patrón que Inicio) ===== */
+@keyframes fadeUp   { from { opacity:0; transform: translateY(18px) scale(.98);} to {opacity:1; transform:none;} }
+[data-animate]      { opacity: 0; transform: translateY(12px); will-change: transform, opacity; }
+[data-animate].in   { animation: fadeUp .55s var(--anim-delay, 0s) ease-out forwards; }
+
+/* ===== Layout ===== */
+.services {
+  @apply relative py-12 sm:py-16 lg:py-20 bg-white;
+}
+.services__head {
+  @apply text-center max-w-3xl mx-auto mb-8 sm:mb-12;
+  .eyebrow  { @apply inline-block text-xs font-semibold tracking-wider uppercase text-[#274fb0] bg-[var(--brand-50)] border border-[var(--brand-200)] rounded-full px-3 py-1; }
+  .title    { @apply mt-3 text-3xl sm:text-4xl font-extrabold text-zinc-900 tracking-tight; letter-spacing:-.02em; }
+  .title__grad { background: linear-gradient(90deg, var(--brand-600), #6aa0ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .subtitle { @apply mt-3 text-zinc-600; }
+}
+
+/* ===== Grid de tarjetas ===== */
+// .grid {
+//   @apply grid gap-4 sm:gap-6;
+//   grid-template-columns: 1fr;
+//   @media (min-width: 768px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+//   @media (min-width: 1280px){ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+// }
+
+.card {
+  @apply relative rounded-2xl bg-white border border-zinc-100 p-5 sm:p-6 shadow;
+  box-shadow: var(--shadow-soft);
+  @include ease;
+
+  &:hover { transform: translateY(-2px); box-shadow: 0 20px 60px rgba(17,24,39,.10); }
+
+  &__title { @apply text-lg font-semibold text-zinc-900; }
+  &__desc  { @apply mt-1 text-sm text-zinc-600; }
+
+  .bullets { @apply mt-3 space-y-2 text-sm text-zinc-700; list-style: none; padding: 0; }
+  .bullets li::before { content: '• '; color: #274fb0; font-weight: 700; margin-right: 2px; }
+}
+
+.card--featured {
+  @apply bg-gradient-to-br from-[var(--brand-50)] to-white border-[var(--brand-200)];
+  @media (min-width: 1280px) { grid-column: span 2 / span 2; }
+}
+
+/* ===== Iconos ===== */
+.icon {
+  @apply grid place-items-center h-12 w-12 rounded-xl text-xl text-white mb-3 shadow;
+  background: linear-gradient(135deg, var(--brand-600), #6aa0ff);
+  box-shadow: 0 12px 24px rgba(61,130,255,.25);
+}
+
+/* ===== CTA final ===== */
+.services__cta {
+  @apply mt-10 sm:mt-14 text-center rounded-2xl border border-[var(--brand-200)] bg-[var(--brand-50)] p-6 sm:p-8;
+  h3 { @apply text-xl sm:text-2xl font-bold text-zinc-900; }
+  p  { @apply text-zinc-700 mt-1 mb-4; }
+}
+
+/* ===== Accesibilidad motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}

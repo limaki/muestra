@@ -1,0 +1,64 @@
+<header
+  class="nav"
+  [class.nav--scrolled]="isScrolled"
+  role="banner"
+>
+  <div class="nav__wrap container-xl">
+    <!-- Brand -->
+    <a routerLink="/" class="nav__brand" aria-label="Ir al inicio">
+      <!-- Reemplazá por tu logo -->
+      <img src="divo_soft.png" alt="Divossoft" class="nav__logo" />
+      <div class="nav__brand-text">
+        <span class="nav__title">DivoSoft</span>
+        <span class="nav__subtitle">Software & Web Design</span>
+      </div>
+    </a>
+
+    <!-- Desktop menu -->
+    <nav class="nav__menu" aria-label="Principal">
+      <button class="nav__link" routerLink="/inicio">Inicio</button>
+      <button class="nav__link" routerLink="/servicios">Servicios</button>
+      <button class="nav__link" routerLink="/quienes-somos">Quienes somos</button>
+      <button class="nav__link" routerLink="/contacto">Contacto</button>
+    </nav>
+
+    <!-- CTA -->
+    <div class="nav__cta">
+      <button class="btn btn--primary" routerLink="/servicios">
+        Solicitar presupuesto
+      </button>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button
+      class="nav__toggle"
+      (click)="toggle()"
+      [attr.aria-expanded]="isOpen"
+      aria-controls="mobile-drawer"
+      aria-label="Abrir menú"
+    >
+      <svg *ngIf="!isOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6">
+        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16"/>
+      </svg>
+      <svg *ngIf="isOpen" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-6 w-6">
+        <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M6 6l12 12M18 6L6 18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile drawer -->
+<!-- Mobile drawer -->
+<div id="mobile-drawer" class="drawer" [class.drawer--open]="isOpen">
+    <nav class="drawer__inner container-xl">
+      <button class="drawer__link" routerLink="/"             (click)="close()">Inicio</button>
+      <button class="drawer__link" routerLink="/servicios"    (click)="close()">Servicios</button>
+      <button class="drawer__link" routerLink="/quienes-somos"(click)="close()">Quienes somos</button>
+      <button class="drawer__link" routerLink="/contacto"     (click)="close()">Contacto</button>
+  
+      <button class="btn btn--primary mt-2 w-full" routerLink="/servicios" (click)="close()">
+        Solicitar Software
+      </button>
+    </nav>
+  </div>
+  
+</header>
